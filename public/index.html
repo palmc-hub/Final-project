@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="A full-stack dashboard powered by Express.js and deployed to the cloud."
+  >
+  <title>Express Project Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Project 4 Capstone</p>
+      <h1>Express Integration Dashboard</h1>
+      <p id="app-message" class="subtitle">
+        Loading application message...
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="items-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Live API Data</p>
+          <h2 id="items-heading">Project Items</h2>
+        </div>
+        <button id="refresh-button" class="secondary-button" type="button">
+          Refresh
+        </button>
+      </div>
+
+      <p id="loading-message" class="status-message">
+        Loading items...
+      </p>
+
+      <p id="error-message" class="status-message error-message" hidden></p>
+
+      <div id="items-container" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="form-heading">
+      <p class="eyebrow">POST /api/items</p>
+      <h2 id="form-heading">Add a New Item</h2>
+
+      <form id="item-form">
+        <div class="form-grid">
+          <label>
+            Item Name
+            <input
+              id="name"
+              name="name"
+              type="text"
+              maxlength="60"
+              required
+              placeholder="Example: Test API route"
+            >
+          </label>
+
+          <label>
+            Category
+            <input
+              id="category"
+              name="category"
+              type="text"
+              maxlength="40"
+              required
+              placeholder="Example: Testing"
+            >
+          </label>
+        </div>
+
+        <label>
+          Description
+          <textarea
+            id="description"
+            name="description"
+            rows="4"
+            maxlength="200"
+            required
+            placeholder="Describe the project item."
+          ></textarea>
+        </label>
+
+        <button id="submit-button" class="primary-button" type="submit">
+          Add Item
+        </button>
+
+        <p id="form-message" class="status-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript, Node.js, and Express.js.</p>
+    </div>
+  </footer>
+
+  <script src="dashboard_project.js"></script>
+</body>
+</html>
